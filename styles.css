@@ -105,7 +105,7 @@ li + li { margin-top: .4rem; }
   background: radial-gradient(circle at 50% 42%, #f6e2a8, var(--gold) 62%, #c8962e);
   flex: 0 0 auto;
 }
-.topbar-actions { grid-area: actions; display: flex; flex-wrap: wrap; gap: .45rem; }
+.topbar-actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
 .nav-toggle {
   grid-area: toggle;
   width: 44px;
