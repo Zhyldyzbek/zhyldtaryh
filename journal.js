@@ -38,6 +38,13 @@
     }
   }
 
+  function returnToTrainer() {
+    if (!profile || profile.mustChange || getRoute().section !== "account") return false;
+    if (new URLSearchParams(location.search).get("from") !== "okuu-trainer") return false;
+    location.replace("../okuu-trainer/?signed-in=1#/");
+    return true;
+  }
+
   async function request(action, data = {}) {
     if (!endpoint) throw new Error(errors.setup);
     const controller = new AbortController();
@@ -233,6 +240,7 @@
       adopt(null);
       throw error;
     }
+    if (returnToTrainer()) return;
     const target = profile.role === "teacher" ? "#admin" : profile.mustChange ? "#account" : "#progress/kg";
     if (location.hash === target) render({ moveFocus: true });
     else location.hash = target;
@@ -450,6 +458,7 @@
     try {
       const result = await request("session");
       await activate(result.profile);
+      if (returnToTrainer()) return;
       if (profile.mustChange && location.hash !== "#account") location.hash = "#account";
     } catch {
       storeToken("");
